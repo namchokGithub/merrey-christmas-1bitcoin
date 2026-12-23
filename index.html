@@ -517,6 +517,13 @@
       </div>
     </div>
     <style>
+      /* Hide every scrollbar; scrolling itself still works. */
+      * {
+        scrollbar-width: none;
+      }
+      *::-webkit-scrollbar {
+        display: none;
+      }
       /* Browsers reset selection on dialogs, so the prank needs it too. */
       body,
       .prank-modal {
@@ -978,7 +985,7 @@
         max-height: calc(100dvh - 32px);
         box-sizing: border-box;
         padding: 0;
-        overflow: hidden auto;
+        overflow: hidden;
         border: 0;
         background: #fff;
         color: #1c1c1c;
@@ -1068,8 +1075,12 @@
         font-size: 22px;
         font-weight: 400;
       }
+      /* Only the body scrolls, so effects inside the dialog never add a scrollbar. */
       .prank-body {
+        box-sizing: border-box;
+        max-height: calc(100dvh - 100px);
         padding: 16px;
+        overflow-y: auto;
       }
       .prank-body p {
         margin: 0;
