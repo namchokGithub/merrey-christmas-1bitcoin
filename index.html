@@ -188,6 +188,13 @@
       </div>
     </div>
     <style>
+      /* Browsers reset selection on dialogs, so the prank needs it too. */
+      body,
+      .prank-modal {
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-touch-callout: none;
+      }
       body {
         min-height: 100svh;
         overflow-x: hidden;
