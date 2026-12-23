@@ -607,8 +607,8 @@
         z-index: 0;
         top: 5%;
         left: -300px;
-        width: 250px;
-        height: 100px;
+        width: 270px;
+        height: 115px;
         pointer-events: none;
         animation: fly-across 24s linear infinite;
       }
@@ -620,6 +620,49 @@
           transform: scale(0.6);
           transform-origin: top left;
         }
+      }
+      .sleigh-flight svg {
+        overflow: visible;
+      }
+      .ride {
+        animation: ride-bob 2.4s ease-in-out infinite alternate;
+      }
+      .deer {
+        animation: ride-bob 1.2s ease-in-out infinite alternate;
+      }
+      @keyframes ride-bob {
+        to {
+          transform: translateY(-3px);
+        }
+      }
+      .leg {
+        animation: swing 0.45s ease-in-out infinite alternate;
+      }
+      .leg-b {
+        animation-direction: alternate-reverse;
+      }
+      @keyframes swing {
+        from {
+          transform: rotate(-12deg);
+        }
+        to {
+          transform: rotate(14deg);
+        }
+      }
+      .wave {
+        animation: swing 0.6s ease-in-out infinite alternate;
+      }
+      .trail {
+        animation: twinkle 1.5s ease-in-out infinite;
+      }
+      .trail-2 {
+        animation-delay: -0.5s;
+      }
+      .trail-3 {
+        animation-delay: -1s;
+      }
+      .nose-glow {
+        animation: twinkle 1.8s ease-in-out infinite;
       }
       @keyframes fly-across {
         from {
@@ -636,6 +679,14 @@
           right: 5%;
           transform: scale(0.7);
           transform-origin: top right;
+        }
+      }
+      /* Keep the parked sleigh clear of the language button on phones. */
+      @media (prefers-reduced-motion: reduce) and (max-width: 600px) {
+        .sleigh-flight {
+          left: 28px;
+          right: auto;
+          transform: none;
         }
       }
     </style>
@@ -661,90 +712,95 @@
     </dialog>
     <div class="sleigh-flight" aria-hidden="true">
       <svg
-        viewBox="0 0 250 100"
-        width="250"
-        height="100"
+        viewBox="0 0 270 115"
+        width="270"
+        height="115"
         xmlns="http://www.w3.org/2000/svg">
-        <!-- Gifts and Santa -->
-        <rect x="16" y="34" width="19" height="21" rx="2" fill="#e8bb67" />
-        <path d="M25 34v21M16 41h19" stroke="#b94350" stroke-width="3" />
-        <path
-          d="M35 56c0-15 5-23 17-23 12 0 17 11 18 23"
-          fill="#bd3441"
-          stroke="#842532"
-          stroke-width="2" />
-        <circle cx="52" cy="27" r="12" fill="#f2c6a8" />
-        <path
-          d="M40 28c0 11 5 17 12 18 8-1 12-7 12-18-2 5-5 6-8 5-2 4-6 4-8 0-3 1-6 0-8-5Z"
-          fill="#fff7e8" />
-        <circle cx="48" cy="26" r="1" fill="#533831" />
-        <circle cx="57" cy="26" r="1" fill="#533831" />
-        <circle cx="52.5" cy="30" r="2" fill="#e99a8e" />
-        <path d="M39 20c4-14 16-17 25-4l-2 6Z" fill="#cb3642" />
-        <path
-          d="M39 21q12-5 24 1"
-          fill="none"
-          stroke="#fff7e8"
-          stroke-width="4"
-          stroke-linecap="round" />
-        <circle cx="64" cy="16" r="3" fill="#fff7e8" />
-        <path
-          d="M62 40q8 2 13 11"
-          fill="none"
-          stroke="#bd3441"
-          stroke-width="7"
-          stroke-linecap="round" />
-        <circle cx="75" cy="51" r="3" fill="#fff7e8" />
-        <!-- Sleigh -->
-        <path
-          d="M8 53q6-6 13 2h68q7 0 10-6-1 23-18 28H28Q12 77 8 53Z"
-          fill="#b72f3c"
-          stroke="#7e202d"
-          stroke-width="2" />
-        <path
-          d="M11 54q6-4 11 4h65q8 0 11-7"
-          fill="none"
-          stroke="#f2cc7a"
-          stroke-width="4"
-          stroke-linecap="round" />
-        <path
-          d="M22 79l-3 8m62-8 3 8M12 86q2 7 14 7h59q10 0 15-7"
-          fill="none"
-          stroke="#e4bb74"
-          stroke-width="3"
-          stroke-linecap="round" />
-        <!-- Reindeer -->
-        <path
-          d="M93 55q29 13 75-2"
-          fill="none"
-          stroke="#dbc3a3"
-          stroke-width="1.5" />
-        <path
-          d="M171 59l-9 15-8 5m39-18 8 12-4 8m-15-20-3 16-8 5m30-24 10 9-3 8"
-          fill="none"
-          stroke="#805036"
-          stroke-width="4"
-          stroke-linecap="round"
-          stroke-linejoin="round" />
-        <ellipse cx="184" cy="51" rx="25" ry="12" fill="#aa7049" />
-        <path d="M160 49l-8-7 2 11" fill="#805036" />
-        <path d="M199 51l7-17 11 3-1 17" fill="#aa7049" />
-        <ellipse cx="216" cy="35" rx="13" ry="10" fill="#b87b50" />
-        <path d="M209 29q-10-10-13-4 2 7 13 8" fill="#8c573b" />
-        <path
-          d="M210 28q-9-9-9-18m4 13q-7 0-9-6m20 10q7-8 7-18m-4 13q8 0 10-6"
-          fill="none"
-          stroke="#66412e"
-          stroke-width="3"
-          stroke-linecap="round" />
-        <circle cx="220" cy="33" r="1.4" fill="#3d2921" />
-        <circle cx="229" cy="38" r="3.5" fill="#df514e" />
-        <path
-          d="M218 41q3 3 6 1"
-          fill="none"
-          stroke="#68402f"
-          stroke-linecap="round" />
-        <path d="M207 45l9 3" stroke="#e9c77f" stroke-width="2" />
+        <defs>
+          <radialGradient id="nose-light">
+            <stop stop-color="#ff6b5e" />
+            <stop offset="1" stop-color="#ff6b5e" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <!-- Magic trail -->
+        <g fill="#ffe6a2">
+          <circle class="trail" cx="4" cy="84" r="2.4" />
+          <circle class="trail trail-2" cx="-9" cy="97" r="1.8" />
+          <circle class="trail trail-3" cx="-20" cy="80" r="2" />
+          <circle class="trail" cx="-33" cy="93" r="1.4" />
+          <circle class="trail trail-2" cx="-44" cy="84" r="1.2" />
+        </g>
+        <g class="ride">
+          <!-- Sack and gifts -->
+          <rect x="30" y="29" width="15" height="17" rx="2" fill="#3d8061" transform="rotate(-10 37 37)" />
+          <path d="M36 29l3 17" stroke="#ffd970" stroke-width="3" />
+          <path d="M29 70C22 50 30 39 44 39s22 12 17 31Z" fill="#a8743f" />
+          <path d="M34 41q10 6 21 0" fill="none" stroke="#e8bb67" stroke-width="3" stroke-linecap="round" />
+          <!-- Santa -->
+          <g class="wave" style="transform-origin: 87px 53px">
+            <path d="M87 53L101 37" stroke="#a52a37" stroke-width="10" stroke-linecap="round" />
+            <path d="M99 39.500l4-4.5" stroke="#fff7e8" stroke-width="11" />
+            <circle cx="105" cy="31" r="5" fill="#286b51" />
+          </g>
+          <path d="M57 74C54 54 61 43 75 43c14 0 20 12 19 31Z" fill="#c9383d" />
+          <path d="M80 48q5 10 4 26" fill="none" stroke="#fff7e8" stroke-width="5" />
+          <circle cx="78" cy="30" r="11.5" fill="#f2c6a8" />
+          <path d="M67 31c-2 15 5 23 13 23 8-1 12-9 10-20-3 3-6 3-9 1-4 3-10 2-14-4Z" fill="#fff7e8" />
+          <path d="M75 35q4-3 7 0 4-3 7 0-3 4-7 2-4 2-7-2Z" fill="#fff" stroke="#e6dcc8" stroke-width=".7" />
+          <circle cx="82.5" cy="32.5" r="2.3" fill="#e58e80" />
+          <circle cx="78" cy="28.5" r="1.2" fill="#40291f" />
+          <circle cx="86" cy="28.5" r="1.2" fill="#40291f" />
+          <path d="M67 23C67 9 82 5 90 21Z" fill="#c9383d" />
+          <path d="M77 11C66 5 58 9 54 18q8-5 15 0Z" fill="#a52a37" />
+          <circle cx="54" cy="19" r="4" fill="#fff7e8" />
+          <path d="M67 23.500q11-5 23-1" fill="none" stroke="#fff7e8" stroke-width="5.5" stroke-linecap="round" />
+          <!-- Sleigh -->
+          <path d="M20 47c-8-1-12 7-7 12 5 6 5 12 8 20 3 9 9 14 20 14h50c14 0 21-8 22-19 0-8 3-12 10-15-8-6-16-3-20 4-3 6-8 7-15 7H50c-10 0-13-5-14-13-1-7-7-10-16-10Z" fill="#b72f3c" />
+          <path d="M19 73c4 13 10 20 22 20h50c14 0 21-8 22-19-6 7-13 9-23 9H45c-12 0-20-3-26-10Z" fill="#8a2230" />
+          <path d="M123 59c-8-6-16-3-20 4-3 6-8 7-15 7H50c-10 0-13-5-14-13-1-7-7-10-16-10-8-1-12 7-7 12" fill="none" stroke="#f2cc7a" stroke-width="3.5" stroke-linecap="round" />
+          <path d="M42 93l-3 11M90 93l3 11M18 104h84c13 0 21-5 20-14" fill="none" stroke="#e4bb74" stroke-width="3.5" stroke-linecap="round" />
+          <path d="M66 74l1.8 3.6 4 .6-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4-2.9-2.8 4-.6Z" fill="#ffd970" />
+          <!-- Harness lines and the arm holding them -->
+          <path d="M116 76q34 9 72-7" fill="none" stroke="#dbc3a3" stroke-width="1.5" />
+          <g class="deer">
+            <g class="leg leg-b" style="transform-origin: 181px 72px">
+              <path d="M181 72l-12 10-11 7" fill="none" stroke="#7a4d31" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M158 89l-4 1.5" stroke="#3a261c" stroke-width="5.5" stroke-linecap="round" />
+            </g>
+            <g class="leg leg-a" style="transform-origin: 212px 72px">
+              <path d="M212 72l13 7 9 9" fill="none" stroke="#7a4d31" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M234 88l3 3" stroke="#3a261c" stroke-width="5.5" stroke-linecap="round" />
+            </g>
+            <path d="M172 58q-10-7-11 2 4 7 12 6" fill="#fff0d2" />
+            <path d="M169 63c0-12 14-13 27-11 11 1 16-5 19-15l16 8c-3 13-6 23-13 30-9 7-35 7-43 3-5-3-6-9-6-15Z" fill="#aa7049" />
+            <path d="M177 78c9 3 33 3 41-3 3-3 5-6 7-10-13 9-33 12-48 13Z" fill="#d9ab7e" />
+            <g class="leg leg-a" style="transform-origin: 177px 72px">
+              <path d="M177 72l-9 13-11 8" fill="none" stroke="#94603d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M157 93l-4 2" stroke="#3a261c" stroke-width="5.5" stroke-linecap="round" />
+            </g>
+            <g class="leg leg-b" style="transform-origin: 209px 73px">
+              <path d="M209 73l11 12 11 3" fill="none" stroke="#94603d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M231 88l4 1" stroke="#3a261c" stroke-width="5.5" stroke-linecap="round" />
+            </g>
+            <path d="M184 51q10-1 19 1l-1 16q-9 3-18 0Z" fill="#b72f3c" />
+            <path d="M184 68q9 3 18 0" fill="none" stroke="#f2cc7a" stroke-width="3" stroke-linecap="round" />
+            <path d="M225 27c-3-9-11-9-12-20m5 13q-8 0-10-8m20 14c0-9 8-10 7-21m-5 14q8 0 10-8" fill="none" stroke="#66412e" stroke-width="3.2" stroke-linecap="round" />
+            <path d="M221 31q-10-9-16-3 4 8 16 8" fill="#8c573b" />
+            <ellipse cx="229" cy="36" rx="13" ry="10.5" fill="#b87b50" transform="rotate(14 229 36)" />
+            <ellipse cx="239" cy="41" rx="7.5" ry="6.5" fill="#d9ab7e" />
+            <circle cx="232" cy="33" r="1.8" fill="#33211a" />
+            <circle cx="232.6" cy="32.4" r=".6" fill="#fff" />
+            <path d="M236 45q3 2 6 0" fill="none" stroke="#68402f" stroke-width="1.3" stroke-linecap="round" />
+            <circle class="nose-glow" cx="245" cy="38" r="11" fill="url(#nose-light)" />
+            <circle cx="245" cy="38" r="3.8" fill="#e8433f" />
+            <path d="M213 45q6 8 16 7" fill="none" stroke="#b72f3c" stroke-width="4.5" stroke-linecap="round" />
+            <circle cx="221" cy="54" r="3.2" fill="#ffd970" />
+          </g>
+          <path d="M108 60q50 15 107-13" fill="none" stroke="#e9c77f" stroke-width="1.5" />
+          <path d="M76 55q10 11 25 7" fill="none" stroke="#d84a4b" stroke-width="10" stroke-linecap="round" />
+          <path d="M100 56.500l1.5 10" stroke="#fff7e8" stroke-width="4.5" stroke-linecap="round" />
+          <circle cx="107" cy="60.5" r="5" fill="#286b51" />
+        </g>
       </svg>
     </div>
     <script>
