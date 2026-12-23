@@ -18,6 +18,7 @@ Shared instructions for AI coding agents working in this repository, regardless 
 ## Tech Stack
 
 - **Language:** HTML, CSS, and vanilla JavaScript, with no build step or installed dependencies
+- **Embedded Library:** `canvas-confetti` 1.9.4 (ISC), minified inside `index.html`; keep its license notice
 - **Fonts:** Google Fonts loaded from its CDN, with local fallback fonts
 - **Deployment:** GitHub Pages is described in `README.md` but not configured
 
@@ -88,7 +89,7 @@ merrey-christmas-1bitcoin/
 - Evaluate new dependencies based on security, maintainability, performance, bundle size where relevant, compatibility, and development cost.
 - Explain benefits and trade-offs and obtain approval before adding or installing new dependencies.
 
-## Security &amp; Data Safety
+## Security & Data Safety
 
 - Never expose secrets, credentials, or sensitive data in code, logs, or responses.
 - Do not hardcode credentials or bypass authentication and authorization checks.
@@ -97,7 +98,7 @@ merrey-christmas-1bitcoin/
 - Do not deploy, publish, or run destructive commands without explicit approval, subject to the stricter Git Rules below.
 - Avoid destructive operations and unsafe workarounds. Report security risks discovered during work.
 
-## Agent &amp; Skill Usage
+## Agent & Skill Usage
 
 - Use relevant available skills when applicable; avoid loading unrelated skills unnecessarily.
 - All skills, plugins, playbooks, and subagents must respect this repository's instructions and approved scope.
@@ -110,9 +111,8 @@ merrey-christmas-1bitcoin/
 - Verify subagent results before integrating changes.
 - The parent agent is responsible for the final result.
 
-## Testing &amp; Verification
+## Testing & Verification
 
-- Follow the project-specific testing policy and command restrictions.
 - Test only what is necessary based on the scope and impact of the changes.
 - Prioritize testing business logic, critical functionality, and affected behavior.
 - Do not add or run automated tests for UI-only changes, such as styling, layout, or cosmetic adjustments.
@@ -125,7 +125,7 @@ merrey-christmas-1bitcoin/
 
 Until a testing policy is established, ask before adding or updating automated tests or running tests that may affect external systems or data. Use safe, permitted local validation where available.
 
-## Documentation &amp; Progress Tracking
+## Documentation & Progress Tracking
 
 - Keep affected documentation consistent with implementation when behavior, interfaces, architecture, or configuration changes.
 - Follow existing progress tracking and completion-log conventions, if applicable.
