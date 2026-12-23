@@ -1001,16 +1001,16 @@
           transform: translateX(0);
         }
         20% {
-          transform: translateX(-9px);
+          transform: translateX(-6px);
         }
         40% {
-          transform: translateX(8px);
+          transform: translateX(5px);
         }
         60% {
-          transform: translateX(-5px);
+          transform: translateX(-3px);
         }
         80% {
-          transform: translateX(3px);
+          transform: translateX(2px);
         }
       }
       @media (prefers-reduced-motion: reduce) {
@@ -1018,6 +1018,10 @@
         .container.alert-shake {
           animation: none;
         }
+      }
+      /* Hard cut: the scene freezes until the punchline lands. */
+      .frozen :is(.aurora, .snow, .sky, .tree) * {
+        animation-play-state: paused !important;
       }
       .prank-header {
         display: flex;
@@ -1342,6 +1346,42 @@
       }
       .prank-terminal .prank-reveal:not(:empty)::before {
         content: "> ";
+      }
+      /* Short bursts that move the text; brightness never flashes. */
+      .prank-terminal.prank-alert .prank-description,
+      .prank-terminal.prank-alert h2 {
+        animation: glitch 2.6s steps(1) infinite;
+      }
+      @keyframes glitch {
+        0%,
+        12% {
+          transform: none;
+          clip-path: none;
+          text-shadow: none;
+        }
+        2% {
+          transform: translateX(-5px) skewX(-12deg);
+          text-shadow: 3px 0 #ff3b6b, -3px 0 #22d3ee;
+        }
+        4% {
+          transform: translateX(6px);
+          clip-path: inset(0 0 48% 0);
+          text-shadow: -4px 0 #ff3b6b, 4px 0 #22d3ee;
+        }
+        6% {
+          transform: translateX(-4px);
+          clip-path: inset(42% 0 0 0);
+          text-shadow: 4px 0 #ff3b6b, -4px 0 #22d3ee;
+        }
+        8% {
+          transform: translateX(3px) skewX(8deg);
+          clip-path: none;
+          text-shadow: 2px 0 #ff3b6b, -2px 0 #22d3ee;
+        }
+        10% {
+          transform: translateX(-2px);
+          text-shadow: 1px 0 #ff3b6b, -1px 0 #22d3ee;
+        }
       }
       .prank-terminal .prank-action {
         color: #0b100e;
@@ -2527,6 +2567,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             renderPrank();
             prank.showModal();
             prankAction.focus();
+            freezeScene();
             if (
               !window.matchMedia("(prefers-reduced-motion: reduce)").matches
             ) {
@@ -2581,7 +2622,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         const styleName = final ? "final" : prankChoice.style;
         const style = PRANK_STYLES[styleName];
         const [alertText, punchline] = prankChoice[language];
-        prank.className = "prank-modal prank-" + styleName;
+        prank.className = `prank-modal prank-${styleName} prank-${prankStage}`;
         prankTitle.textContent = say(style.title);
         prankParts.icon.innerHTML = style.icon ?? "";
         prankParts.icon.style.display = style.icon ? "" : "none";
@@ -2605,9 +2646,17 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
               : prankChoice.buttons.reveal,
         );
       }
+      function freezeScene() {
+        const frozen = prank.open && prankStage === "alert";
+        document.body.classList.toggle("frozen", frozen);
+        // The flight is a script animation, so CSS cannot pause it.
+        for (const flight of sleigh.getAnimations())
+          frozen ? flight.pause() : flight.play();
+      }
       function setPrankStage(stage) {
         prankStage = stage;
         renderPrank();
+        freezeScene();
         prankConfetti({
           particleCount: 110,
           spread: 85,
@@ -2637,6 +2686,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
       // Animations stop in a closed dialog, so animationend never cleans these up.
       prank.addEventListener("close", () => {
         prankConfetti.reset();
+        freezeScene();
         prank
           .querySelectorAll(".click-spark")
           .forEach((spark) => spark.remove());
@@ -2645,6 +2695,12 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         moreCount++;
         choosePrank();
         renderPrank();
+        prankConfetti.reset();
+        freezeScene();
+        // Restart the shake so every new alert lands with one.
+        prank.style.animation = "none";
+        prank.getBoundingClientRect();
+        prank.style.animation = "";
         prankAction.focus();
       });
       const languageToggle = document.createElement("button");
@@ -2773,11 +2829,11 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         ].filter(({ y }) => y + top > 0 && y + top < window.innerHeight);
       }
       function flySleigh() {
-        const lanes = sleighLanes();
+        const lanes = prank.open ? [] : sleighLanes();
         const fresh = lanes.filter(({ name }) => name !== lastLane);
         const choices = fresh.length ? fresh : lanes;
         if (!choices.length) {
-          // Every lane is scrolled out of view.
+          // A prank is open, or every lane is scrolled out of view.
           setTimeout(flySleigh, 2000);
           return;
         }
