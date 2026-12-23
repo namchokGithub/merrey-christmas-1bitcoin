@@ -381,16 +381,48 @@
       }
       .flake {
         position: absolute;
-        top: -2rem;
-        color: white;
-        opacity: 0.65;
-        animation: fall var(--duration) linear infinite;
-        animation-delay: var(--delay);
-        font-size: var(--size);
+        top: -20px;
+        opacity: var(--opacity);
+        animation: fall var(--duration) linear var(--delay) infinite;
+      }
+      .flake-shape {
+        display: block;
+        width: var(--size);
+        height: var(--size);
+        border-radius: 50%;
+        background: #eaf6f8;
+        filter: blur(var(--blur));
+        animation: sway var(--sway) ease-in-out var(--delay) infinite alternate;
+      }
+      .flake-crystal {
+        overflow: visible;
+        background: none;
+        fill: none;
+        stroke: #eaf6f8;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        animation:
+          sway var(--sway) ease-in-out var(--delay) infinite alternate,
+          spin var(--spin) linear infinite;
       }
       @keyframes fall {
         to {
-          transform: translate3d(var(--drift), 110vh, 0) rotate(180deg);
+          transform: translateY(calc(100vh + 40px));
+        }
+      }
+      @keyframes sway {
+        from {
+          transform: translateX(calc(var(--drift) / -2));
+        }
+        to {
+          transform: translateX(calc(var(--drift) / 2));
+        }
+      }
+      /* Uses rotate, not transform, so it can run alongside sway. */
+      @keyframes spin {
+        to {
+          rotate: 360deg;
         }
       }
       button {
@@ -1115,15 +1147,33 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         const snow = document.createElement("div");
         snow.className = "snow";
         snow.setAttribute("aria-hidden", "true");
-        for (let i = 0; i < 24; i++) {
+        const crystal =
+          '<svg class="flake-shape flake-crystal" viewBox="0 0 24 24"><path d="M12 12L12.0 1.5M9.0 2.5L12.0 5.5L15.0 2.5M12 12L21.1 6.7M18.7 4.7L17.6 8.8L21.7 9.8M12 12L21.1 17.2M21.7 14.2L17.6 15.2L18.7 19.3M12 12L12.0 22.5M15.0 21.5L12.0 18.5L9.0 21.5M12 12L2.9 17.3M5.3 19.3L6.4 15.3L2.3 14.2M12 12L2.9 6.7M2.3 9.8L6.4 8.8L5.3 4.7" /></svg>';
+        const between = (min, max) => min + Math.random() * (max - min);
+        for (let i = 0; i < 40; i++) {
+          // Of every 8 flakes: 3 crystals, 1 soft close-up, 4 distant dots.
+          const kind = i % 8 < 3 ? "crystal" : i % 8 === 3 ? "near" : "far";
+          const [size, duration, opacity, blur] = {
+            crystal: [between(8, 12), between(14, 20), between(0.55, 0.8), 0],
+            near: [between(7, 11), between(12, 15), between(0.25, 0.4), between(1.5, 3)],
+            far: [between(2, 5), between(18, 25), between(0.3, 0.8), between(0, 0.6)],
+          }[kind];
           const flake = document.createElement("span");
           flake.className = "flake";
-          flake.textContent = "✦";
+          flake.innerHTML =
+            kind === "crystal" ? crystal : '<span class="flake-shape"></span>';
           flake.style.left = Math.random() * 100 + "%";
-          flake.style.setProperty("--duration", 9 + Math.random() * 14 + "s");
-          flake.style.setProperty("--delay", -Math.random() * 20 + "s");
-          flake.style.setProperty("--size", 5 + Math.random() * 9 + "px");
-          flake.style.setProperty("--drift", -40 + Math.random() * 80 + "px");
+          for (const [name, value] of Object.entries({
+            size: size + "px",
+            duration: duration + "s",
+            opacity,
+            blur: blur + "px",
+            delay: -Math.random() * duration + "s",
+            drift: between(15, 40) + "px",
+            sway: between(3, 6) + "s",
+            spin: between(18, 36) + "s",
+          }))
+            flake.style.setProperty("--" + name, value);
           snow.appendChild(flake);
         }
         document.body.appendChild(snow);
