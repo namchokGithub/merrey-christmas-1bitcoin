@@ -1494,6 +1494,16 @@
       .prank-final .prank-action {
         border-radius: 99px;
       }
+      .message .recipient {
+        margin-bottom: 0;
+        color: #a3293a;
+        font-size: 1.3rem;
+        font-weight: 600;
+      }
+      .eyebrow,
+      .recipient {
+        overflow-wrap: anywhere;
+      }
       .signature {
         color: #a3293a;
         font-style: italic;
@@ -2407,7 +2417,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
       heading.insertAdjacentHTML("afterend", '<p class="intro"></p>');
       container.insertAdjacentHTML(
         "beforeend",
-        '<button type="button" aria-expanded="false" aria-controls="message"></button><div id="message" class="message" hidden><p></p><span class="signature"></span></div><p class="footer"></p>',
+        '<button type="button" aria-expanded="false" aria-controls="message"></button><div id="message" class="message" hidden><p class="recipient" hidden></p><p class="wish"></p><span class="signature"></span></div><p class="footer"></p>',
       );
       const button = container.querySelector("button");
       const prank = document.querySelector(".prank-modal");
@@ -2924,6 +2934,8 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         en: {
           title: "Merry Christmas!",
           eyebrow: "A little Christmas wish for you",
+          eyebrowFor: "A little Christmas wish for ",
+          to: "To ",
           intro: "A little sparkle, a little magic, and a wish from me to you.",
           wish: "May your Christmas be filled with warmth, laughter, and all the little things that make you happy. Thank you for being a wonderful friend.",
           signature: "With love, just for you ♥",
@@ -2936,6 +2948,8 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         th: {
           title: "สุขสันต์วันคริสต์มาส!",
           eyebrow: "คำอวยพรคริสต์มาสเล็ก ๆ สำหรับคุณ",
+          eyebrowFor: "คำอวยพรคริสต์มาสเล็ก ๆ สำหรับ ",
+          to: "ถึง ",
           intro: "ส่งประกายความสุขและความมหัศจรรย์เล็ก ๆ จากฉันถึงคุณ",
           wish: "ขอให้คริสต์มาสของคุณเต็มไปด้วยความอบอุ่น เสียงหัวเราะ และสิ่งเล็ก ๆ ที่ทำให้มีความสุข ขอบคุณที่เป็นเพื่อนที่แสนดีเสมอมา",
           signature: "ด้วยความรัก ส่งให้คุณโดยเฉพาะ ♥",
@@ -2947,6 +2961,14 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         },
       };
       let language = "th";
+      // ?to=Mint personalizes the card. Untrusted: only ever set it as textContent.
+      const recipient = Array.from(
+        (new URLSearchParams(location.search).get("to") ?? "")
+          .replace(/[\p{Cc}\p{Bidi_Control}\s]+/gu, " ")
+          .trim(),
+      )
+        .slice(0, 40)
+        .join("");
       function renderPrank() {
         if (!prankChoice) return;
         const say = (pair) => (pair ? pair[language === "th" ? 0 : 1] : "");
@@ -3105,9 +3127,16 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         document.documentElement.lang = language;
         document.title = text.title;
         heading.textContent = text.title;
-        container.querySelector(".eyebrow").textContent = text.eyebrow;
+        container.querySelector(".eyebrow").textContent = recipient
+          ? text.eyebrowFor + recipient
+          : text.eyebrow;
         container.querySelector(".intro").textContent = text.intro;
-        container.querySelector("#message p").textContent = text.wish;
+        container.querySelector(".wish").textContent = text.wish;
+        if (recipient) {
+          const line = container.querySelector(".recipient");
+          line.textContent = text.to + recipient;
+          line.hidden = false;
+        }
         container.querySelector(".signature").textContent = text.signature;
         container.querySelector(".footer").textContent = text.footer;
         button.textContent = document.getElementById("message").hidden
