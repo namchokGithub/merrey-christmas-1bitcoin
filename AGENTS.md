@@ -21,7 +21,7 @@ Shared instructions for AI coding agents working in this repository, regardless 
 - **Embedded Library:** `canvas-confetti` 1.9.4 (ISC), minified inside `index.html`; keep its license notice
 - **Audio:** Music and sleigh bells are embedded as base64 AAC at the end of `index.html`; avoid printing those two lines. Audio starts only after a user gesture
 - **Fonts:** Google Fonts loaded from its CDN, with local fallback fonts
-- **Deployment:** GitHub Pages is described in `README.md` but not configured
+- **Deployment:** GitHub Pages serves `main` at https://namchokgithub.github.io/merrey-christmas-1bitcoin/; pushing to `main` publishes
 
 To run the card, open `index.html` in a browser.
 
@@ -31,6 +31,7 @@ To run the card, open `index.html` in a browser.
 merrey-christmas-1bitcoin/
   index.html          # Current card: markup, styles, translations, and scripts
   <year>/index.html   # Archived card for that year, e.g. 2026/index.html
+  share-preview.jpg   # Link preview image (1200x630), referenced by og:image
   README.md           # Usage, customization, and publishing guide (Thai)
   AGENTS.md           # Instructions for AI coding agents
   change.txt          # Created and updated dates

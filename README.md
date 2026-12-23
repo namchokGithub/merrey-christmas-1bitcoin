@@ -44,13 +44,9 @@
 
 ## เผยแพร่บน GitHub Pages
 
-เมื่อพร้อมเผยแพร่ ให้นำไฟล์ขึ้น repository แล้วเปิด GitHub Pages จากการตั้งค่าของ repository โดยเลือก branch และโฟลเดอร์ที่เก็บไฟล์ การ์ดจะเปิดจาก URL หลักของเว็บไซต์ได้ทันที เพราะไฟล์ชื่อ `index.html`
+การ์ดเผยแพร่ที่ <https://namchokgithub.github.io/merrey-christmas-1bitcoin/> จาก branch `main` เมื่อ push ขึ้น `main` หน้าเว็บจะอัปเดตเอง
 
-โปรเจกต์นี้ยังไม่ได้ตั้งค่าหรือเผยแพร่ GitHub Pages
-
-Music by <a href="https://pixabay.com/users/clavier-music-16027823/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=280737">Clavier Clavier</a> from <a href="https://pixabay.com/music//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=280737">Pixabay</a>
-
-Sound Effect by <a href="https://pixabay.com/users/dragon-studio-38165424/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=451852">DRAGON-STUDIO</a> from <a href="https://pixabay.com/sound-effects//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=451852">Pixabay</a>
+ภาพตัวอย่างตอนแชร์ลิงก์คือ `share-preview.jpg` ขนาด 1200×630 และข้อความตัวอย่างอยู่ในแท็ก `og:` ใน `<head>` ของ `index.html` ถ้า URL ของเว็บเปลี่ยน ต้องแก้ `og:image` ด้วย
 
 ---
 
