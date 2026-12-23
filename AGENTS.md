@@ -19,6 +19,7 @@ Shared instructions for AI coding agents working in this repository, regardless 
 
 - **Language:** HTML, CSS, and vanilla JavaScript, with no build step or installed dependencies
 - **Embedded Library:** `canvas-confetti` 1.9.4 (ISC), minified inside `index.html`; keep its license notice
+- **Audio:** Music and sleigh bells are embedded as base64 AAC at the end of `index.html`; avoid printing those two lines. Audio starts only after a user gesture
 - **Fonts:** Google Fonts loaded from its CDN, with local fallback fonts
 - **Deployment:** GitHub Pages is described in `README.md` but not configured
 

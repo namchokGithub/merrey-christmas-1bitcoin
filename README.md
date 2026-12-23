@@ -16,6 +16,7 @@
 - หลังเปิดคำอวยพรสักครู่ จะพบกับหน้าต่างแจ้งเตือนมุกสุ่ม 6 สไตล์ กดปุ่มเพื่อดูเฉลยและรับพลุกระดาษ แล้วเลือก **มีอะไรอีก** เพื่อสุ่มมุกถัดไป หรือกดหยุดเพื่ออ่านข้อความปิดท้าย
 - กดเล่นมุกต่อครบ 10 ครั้งจะเจอ easter egg
 - จำนวนเงิน Bitcoin และหุ้นในมุกเป็นตัวเลขสุ่ม ไม่มีการเข้าถึงบัญชีจริง
+- มีเพลงบรรเลงและเสียงกระดิ่งเมื่อซานต้าบินผ่าน เสียงเริ่มเมื่อคลิกหรือแตะหน้าจอครั้งแรก และเปิด/ปิดได้จากปุ่มลำโพงข้างปุ่มภาษา
 - รองรับการตั้งค่าลดการเคลื่อนไหวของอุปกรณ์
 
 ## ปรับแต่ง
@@ -26,6 +27,7 @@
 - มุกทั้งหมดอยู่ในตัวแปร `PRANKS` แยกตามสไตล์ ใส่ข้อความและคำเฉลยทั้ง `th` และ `en` เพิ่มหรือลบได้โดยไม่ต้องแก้ส่วนอื่น
 - หัวข้อของแต่ละสไตล์อยู่ใน `PRANK_STYLES` ข้อความปุ่มอยู่ใน `PRANK_BUTTONS` และข้อความปิดท้ายอยู่ใน `FINAL_MESSAGE`
 - ชื่อหุ้นที่สุ่มในมุกอยู่ใน `STOCKS`
+- ความดังเพลงอยู่ใน `BGM_VOLUME` ส่วนความดังกระดิ่งอยู่ที่ `bells` ใน `sleighLanes()` ไฟล์เสียงฝังแบบ AAC (base64) ไว้ท้าย `index.html`
 - เวลาก่อนมุกเด้งอยู่ใน `PRANK_DELAY` หน่วยเป็นมิลลิวินาที
 - สี รูปทรง และแอนิเมชันอยู่ในส่วน `<style>` ภายในไฟล์เดียวกัน
 
@@ -44,6 +46,10 @@
 เมื่อพร้อมเผยแพร่ ให้นำไฟล์ขึ้น repository แล้วเปิด GitHub Pages จากการตั้งค่าของ repository โดยเลือก branch และโฟลเดอร์ที่เก็บไฟล์ การ์ดจะเปิดจาก URL หลักของเว็บไซต์ได้ทันที เพราะไฟล์ชื่อ `index.html`
 
 โปรเจกต์นี้ยังไม่ได้ตั้งค่าหรือเผยแพร่ GitHub Pages
+
+Music by <a href="https://pixabay.com/users/clavier-music-16027823/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=280737">Clavier Clavier</a> from <a href="https://pixabay.com/music//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=280737">Pixabay</a>
+
+Sound Effect by <a href="https://pixabay.com/users/dragon-studio-38165424/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=451852">DRAGON-STUDIO</a> from <a href="https://pixabay.com/sound-effects//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=451852">Pixabay</a>
 
 ---
 
