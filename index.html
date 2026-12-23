@@ -524,6 +524,26 @@
       *::-webkit-scrollbar {
         display: none;
       }
+      /* Mouse only. During an alert the normal cursor keeps the prank believable. */
+      @media (hover: hover) and (pointer: fine) {
+        body:not(.frozen) {
+          cursor:
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 32 32'%3E%3Cg transform='rotate(-30 16 16)' fill='none' stroke-linecap='round'%3E%3Cpath d='M20 28V10.5a5.5 5.5 0 0 0-11 0V13' stroke='%235c0f1a' stroke-width='7.5'/%3E%3Cpath d='M20 28V10.5a5.5 5.5 0 0 0-11 0V13' stroke='%23fff' stroke-width='5.5'/%3E%3Cpath d='M20 28V10.5a5.5 5.5 0 0 0-11 0V13' stroke='%23d3202f' stroke-width='5.5' stroke-linecap='butt' stroke-dasharray='3.2 3.4'/%3E%3C/g%3E%3C/svg%3E") 7 4,
+            auto;
+        }
+        body:not(.frozen) :is(button, .tree-gifts) {
+          cursor:
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 32 32'%3E%3Cg transform='rotate(-30 16 16)' fill='none' stroke-linecap='round'%3E%3Cpath d='M20 28V10.5a5.5 5.5 0 0 0-11 0V13' stroke='%235c0f1a' stroke-width='7.5'/%3E%3Cpath d='M20 28V10.5a5.5 5.5 0 0 0-11 0V13' stroke='%23fff' stroke-width='5.5'/%3E%3Cpath d='M20 28V10.5a5.5 5.5 0 0 0-11 0V13' stroke='%23d3202f' stroke-width='5.5' stroke-linecap='butt' stroke-dasharray='3.2 3.4'/%3E%3C/g%3E%3Cpath d='M25 3l1.6 4.4L31 9l-4.4 1.6L25 15l-1.6-4.4L19 9l4.4-1.6Z' fill='%23ffd970' stroke='%237a5410' stroke-width='.8'/%3E%3C/svg%3E") 7 4,
+            pointer;
+        }
+      }
+      .cursor-sparkle {
+        position: fixed;
+        z-index: 20;
+        pointer-events: none;
+        line-height: 1;
+        text-shadow: 0 0 6px currentColor;
+      }
       /* Browsers reset selection on dialogs, so the prank needs it too. */
       body,
       .prank-modal {
@@ -3124,6 +3144,38 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
       const sleigh = sky.querySelector(".sleigh-flight");
       const tree = document.querySelector(".tree");
       const between = (min, max) => min + Math.random() * (max - min);
+      const mouseOnly = window.matchMedia("(hover: hover) and (pointer: fine)");
+      const calmMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let lastSparkle = { x: 0, y: 0, time: 0 };
+      document.addEventListener("pointermove", (event) => {
+        if (event.pointerType !== "mouse" || !mouseOnly.matches) return;
+        if (calmMotion.matches || document.body.classList.contains("frozen"))
+          return;
+        const { clientX: x, clientY: y, timeStamp: time } = event;
+        // Spacing by distance and time keeps the trail light at any speed.
+        const moved = Math.hypot(x - lastSparkle.x, y - lastSparkle.y);
+        if (moved < 18 || time - lastSparkle.time < 45) return;
+        lastSparkle = { x, y, time };
+        const sparkle = document.createElement("span");
+        sparkle.className = "cursor-sparkle";
+        sparkle.setAttribute("aria-hidden", "true");
+        sparkle.textContent = "✦";
+        sparkle.style.left = x + between(-4, 8) + "px";
+        sparkle.style.top = y + between(0, 12) + "px";
+        sparkle.style.fontSize = between(6, 12) + "px";
+        sparkle.style.color = pick(["#ffd970", "#fff6e3", "#ff9aa5"]);
+        (prank.open ? prank : document.body).appendChild(sparkle);
+        sparkle.animate(
+          [
+            { opacity: 0.9, transform: "translate(-50%, -50%) scale(1)" },
+            {
+              opacity: 0,
+              transform: `translate(calc(-50% + ${between(-12, 12)}px), calc(-50% + ${between(14, 30)}px)) scale(0.2) rotate(${between(-90, 90)}deg)`,
+            },
+          ],
+          { duration: between(600, 900), easing: "ease-out" },
+        ).onfinish = () => sparkle.remove();
+      });
       // Stars live in the sky layer, so they pass behind the text.
       function addShootingStar(delay = 0) {
         const star = document.createElement("span");
