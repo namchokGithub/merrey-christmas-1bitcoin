@@ -113,25 +113,53 @@
       .aurora {
         position: fixed;
         z-index: 0;
-        left: -20%;
-        right: -20%;
-        bottom: -15vh;
+        left: 0;
+        right: 0;
+        bottom: 0;
         height: 45vh;
+        overflow: hidden;
         pointer-events: none;
-        background:
-          radial-gradient(ellipse at 35% 80%, #8a52e54a, transparent 50%),
-          radial-gradient(ellipse at 70% 90%, #ae67f038, transparent 48%);
-        filter: blur(30px);
-        animation: aurora-drift 12s ease-in-out infinite alternate;
+      }
+      /* The wave repeats every 50% and runs past both ends, so the loop has no seam. */
+      .aurora-wave {
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: max(200%, 1400px);
+        opacity: 0.5;
+        animation: aurora-drift 36s linear infinite;
+      }
+      .aurora-back {
+        opacity: 0.28;
+        animation-duration: 58s;
+        animation-direction: reverse;
+      }
+      .aurora-wave svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+        transform-origin: bottom;
+        animation: aurora-sway 9s ease-in-out infinite alternate;
+      }
+      .aurora-back svg {
+        animation-duration: 13s;
+      }
+      .aurora-band {
+        filter: blur(16px);
+      }
+      .aurora-edge {
+        filter: blur(2px);
+        opacity: 0.7;
       }
       @keyframes aurora-drift {
-        from {
-          transform: translateX(-5%) scaleY(0.9);
-          opacity: 0.6;
-        }
         to {
-          transform: translateX(5%) scaleY(1.15);
-          opacity: 1;
+          transform: translateX(-50%);
+        }
+      }
+      @keyframes aurora-sway {
+        from {
+          transform: scaleY(0.78);
         }
       }
       h1 {
@@ -568,7 +596,8 @@
       }
       .footer {
         margin-top: 36px;
-        color: #a8c1b3;
+        color: #fff6e3;
+        text-shadow: 0 0 6px #081a27, 0 1px 3px #081a27;
       }
       @keyframes card-out {
         from {
@@ -690,7 +719,22 @@
         }
       }
     </style>
-    <div class="aurora" aria-hidden="true"></div>
+    <div class="aurora" aria-hidden="true">
+      <svg width="0" height="0">
+        <defs>
+          <linearGradient id="aurora-color" gradientUnits="userSpaceOnUse" x1="0" x2="100" spreadMethod="repeat">
+            <stop offset="0" stop-color="#5fc79a" /><stop offset=".35" stop-color="#4fb58c" /><stop offset=".7" stop-color="#3f9f98" /><stop offset="1" stop-color="#5fc79a" />
+          </linearGradient>
+        </defs>
+      </svg>
+      <div class="aurora-wave aurora-back">
+        <svg class="aurora-band" viewBox="0 0 200 100" preserveAspectRatio="none"><path d="M-100 56C-88 56 -82 14 -70 14C-58.8 14 -53.2 44 -42 44C-34 44 -30 26 -22 26C-13.2 26 -8.8 56 0 56C12 56 18 14 30 14C41.2 14 46.8 44 58 44C66 44 70 26 78 26C86.8 26 91.2 56 100 56C112 56 118 14 130 14C141.2 14 146.8 44 158 44C166 44 170 26 178 26C186.8 26 191.2 56 200 56C212 56 218 14 230 14C241.2 14 246.8 44 258 44C266 44 270 26 278 26C286.8 26 291.2 56 300 56V86C291.2 86 286.8 56 278 56C270 56 266 74 258 74C246.8 74 241.2 44 230 44C218 44 212 86 200 86C191.2 86 186.8 56 178 56C170 56 166 74 158 74C146.8 74 141.2 44 130 44C118 44 112 86 100 86C91.2 86 86.8 56 78 56C70 56 66 74 58 74C46.8 74 41.2 44 30 44C18 44 12 86 0 86C-8.8 86 -13.2 56 -22 56C-30 56 -34 74 -42 74C-53.2 74 -58.8 44 -70 44C-82 44 -88 86 -100 86Z" fill="url(#aurora-color)" /></svg>
+      </div>
+      <div class="aurora-wave">
+        <svg class="aurora-band" viewBox="0 0 200 100" preserveAspectRatio="none"><path d="M-100 56C-88 56 -82 14 -70 14C-58.8 14 -53.2 44 -42 44C-34 44 -30 26 -22 26C-13.2 26 -8.8 56 0 56C12 56 18 14 30 14C41.2 14 46.8 44 58 44C66 44 70 26 78 26C86.8 26 91.2 56 100 56C112 56 118 14 130 14C141.2 14 146.8 44 158 44C166 44 170 26 178 26C186.8 26 191.2 56 200 56C212 56 218 14 230 14C241.2 14 246.8 44 258 44C266 44 270 26 278 26C286.8 26 291.2 56 300 56V86C291.2 86 286.8 56 278 56C270 56 266 74 258 74C246.8 74 241.2 44 230 44C218 44 212 86 200 86C191.2 86 186.8 56 178 56C170 56 166 74 158 74C146.8 74 141.2 44 130 44C118 44 112 86 100 86C91.2 86 86.8 56 78 56C70 56 66 74 58 74C46.8 74 41.2 44 30 44C18 44 12 86 0 86C-8.8 86 -13.2 56 -22 56C-30 56 -34 74 -42 74C-53.2 74 -58.8 44 -70 44C-82 44 -88 86 -100 86Z" fill="url(#aurora-color)" /></svg>
+        <svg class="aurora-edge" viewBox="0 0 200 100" preserveAspectRatio="none"><path d="M-100 56C-88 56 -82 14 -70 14C-58.8 14 -53.2 44 -42 44C-34 44 -30 26 -22 26C-13.2 26 -8.8 56 0 56C12 56 18 14 30 14C41.2 14 46.8 44 58 44C66 44 70 26 78 26C86.8 26 91.2 56 100 56C112 56 118 14 130 14C141.2 14 146.8 44 158 44C166 44 170 26 178 26C186.8 26 191.2 56 200 56C212 56 218 14 230 14C241.2 14 246.8 44 258 44C266 44 270 26 278 26C286.8 26 291.2 56 300 56" fill="none" stroke="#8fe3bf" stroke-width="4" vector-effect="non-scaling-stroke" /></svg>
+      </div>
+    </div>
     <dialog
       class="prank-modal"
       aria-labelledby="prank-title"
