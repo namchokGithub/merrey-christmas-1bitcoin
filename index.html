@@ -2353,8 +2353,8 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           { th: ["โบนัสคริสต์มาสของคุณหายไปแล้ว!", "เหลือแต่กำลังใจ"], en: ["Your Christmas bonus is gone!", "Only moral support is left"], amount: { unit: "PERCENT", min: 100, max: 100 } },
         ],
         finance: [
-          { th: ["หุ้น NVIDIA (NVDA) ของคุณหายไปแล้ว!", "กวางเรนเดียร์ไม่ได้เอาไปไหน ล้อเล่นนะ"], en: ["Your NVIDIA (NVDA) shares are gone!", "The reindeer didn't take them, just kidding"], amount: { unit: "SHARES", min: 2, max: 50 } },
-          { th: ["หุ้น NVIDIA (NVDA) ของคุณหายไปแล้ว!", "ไม่มีการซื้อขายเกิดขึ้น ซานต้าแค่แกล้ง"], en: ["Your NVIDIA (NVDA) shares are gone!", "Nothing was traded, Santa is just teasing"], amount: { unit: "SHARES", min: 1, max: 10 } },
+          { th: ["หุ้น {stock} ของคุณหายไปแล้ว!", "กวางเรนเดียร์ไม่ได้เอาไปไหน ล้อเล่นนะ"], en: ["Your {stock} shares are gone!", "The reindeer didn't take them, just kidding"], amount: { unit: "SHARES", min: 2, max: 50 } },
+          { th: ["หุ้น {stock} ของคุณหายไปแล้ว!", "ไม่มีการซื้อขายเกิดขึ้น ซานต้าแค่แกล้ง"], en: ["Your {stock} shares are gone!", "Nothing was traded, Santa is just teasing"], amount: { unit: "SHARES", min: 1, max: 10 } },
         ],
         notice: [
           { th: ["ไม่มีใครยืนอยู่ข้างหลังคุณ", "หันไปดูจริงดิ?"], en: ["Nobody is standing behind you", "Did you really just look?"] },
@@ -2392,6 +2392,19 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           { th: ["ระบบกำลังคำนวณความรวยของคุณ", "Loading... ตลอดไป"], en: ["Calculating how rich you are", "Loading... forever"] },
         ],
       };
+      // Replaces {stock} in the finance pranks.
+      const STOCKS = [
+        "Apple (AAPL)",
+        "Alphabet (GOOGL)",
+        "Microsoft (MSFT)",
+        "NVIDIA (NVDA)",
+        "Amazon (AMZN)",
+        "SpaceX",
+        "Anthropic",
+        "Broadcom (AVGO)",
+        "Meta (META)",
+        "TSMC (TSM)",
+      ];
       const EASTER_EGG = {
         style: "critical",
         egg: true,
@@ -2440,11 +2453,11 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
       let prankStage = "alert";
       let moreCount = 0;
       const pick = (list) => list[Math.floor(Math.random() * list.length)];
-      // Deal every prank in a style once before any of them repeats.
-      function dealPrank(style) {
-        if (!prankDecks[style]?.length)
-          prankDecks[style] = [...PRANKS[style]].sort(() => Math.random() - 0.5);
-        return prankDecks[style].pop();
+      // Deal every item in a list once before any of them repeats.
+      function deal(name, list) {
+        if (!prankDecks[name]?.length)
+          prankDecks[name] = [...list].sort(() => Math.random() - 0.5);
+        return prankDecks[name].pop();
       }
       function choosePrank() {
         if (moreCount >= EASTER_EGG_AFTER) {
@@ -2454,7 +2467,8 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           const style = pick(
             Object.keys(PRANKS).filter((name) => name !== prankChoice?.style),
           );
-          prankChoice = { style, ...dealPrank(style) };
+          prankChoice = { style, ...deal(style, PRANKS[style]) };
+          if (style === "finance") prankChoice.stock = deal("stocks", STOCKS);
         }
         const { amount } = prankChoice;
         if (amount)
@@ -2574,7 +2588,9 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         prankParts.badge.textContent = say(style.badge);
         prankParts.close.setAttribute("aria-label", say(PRANK_BUTTONS.close));
         prankParts.lead.textContent = say(style.lead);
-        prankParts.description.textContent = final ? say(FINAL_MESSAGE) : alertText;
+        prankParts.description.textContent = final
+          ? say(FINAL_MESSAGE)
+          : alertText.replace("{stock}", prankChoice.stock);
         prankParts.amount.textContent = final ? "" : formatLoss(prankChoice);
         prankParts.note.textContent = revealed ? "" : say(style.note);
         prankParts.reveal.textContent = revealed ? punchline : "";
