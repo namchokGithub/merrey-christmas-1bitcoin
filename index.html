@@ -541,6 +541,7 @@
       /* Hide every scrollbar; scrolling itself still works. */
       * {
         scrollbar-width: none;
+        -webkit-tap-highlight-color: transparent;
       }
       *::-webkit-scrollbar {
         display: none;
@@ -1153,6 +1154,12 @@
         }
       }
       /* Hard cut: the scene freezes until the punchline lands. */
+      /* Nobody is watching a hidden tab, so nothing should keep moving. */
+      .tab-hidden *,
+      .tab-hidden *::before,
+      .tab-hidden *::after {
+        animation-play-state: paused !important;
+      }
       .frozen :is(.aurora, .snow, .sky, .tree) * {
         animation-play-state: paused !important;
       }
@@ -1794,10 +1801,16 @@
       /* Keep the parked sleigh clear of the language button on phones. */
       @media (prefers-reduced-motion: reduce) and (max-width: 600px) {
         .sleigh-flight {
-          left: 28px;
+          left: 20px;
           right: auto;
-          transform: scale(0.6);
+          transform: scale(0.48);
           transform-origin: top left;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) and (max-width: 365px) {
+        .sleigh-flight {
+          left: 14px;
+          transform: scale(0.34);
         }
       }
     </style>
@@ -3133,8 +3146,8 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         if (opening) {
           const showPrank = () => {
             if (message.hidden || prank.open) return;
-            if (shareDialog.open) {
-              // Never interrupt someone who is typing a name.
+            if (shareDialog.open || document.hidden) {
+              // Never interrupt someone typing a name, or prank an unseen tab.
               prankTimer = setTimeout(showPrank, PRANK_DELAY);
               return;
             }
@@ -3149,7 +3162,10 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
       // Pointer shortcut only: the button is the accessible control.
       gifts.addEventListener("click", toggleWish);
       message.addEventListener("animationend", () => {
-        message.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        message.scrollIntoView({
+          block: "nearest",
+          behavior: calmMotion.matches ? "auto" : "smooth",
+        });
       });
       const translations = {
         en: {
@@ -3251,9 +3267,13 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
       function freezeScene() {
         const frozen = prank.open && prankStage === "alert";
         document.body.classList.toggle("frozen", frozen);
+        document.documentElement.classList.toggle(
+          "tab-hidden",
+          document.hidden,
+        );
         // The flight is a script animation, so CSS cannot pause it.
         for (const flight of sleigh.getAnimations())
-          frozen ? flight.pause() : flight.play();
+          frozen || document.hidden ? flight.pause() : flight.play();
       }
       function setPrankStage(stage) {
         prankStage = stage;
@@ -3408,6 +3428,11 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
       let sleighBells;
       // Web Audio keeps timed sounds and volume working on iOS, unlike <audio>.
       async function loadSound(id) {
+        // The audio is last in the file, so a slow connection may still be loading it.
+        if (document.readyState === "loading")
+          await new Promise((done) =>
+            document.addEventListener("DOMContentLoaded", done, { once: true }),
+          );
         const data = atob(document.getElementById(id).textContent.trim());
         const bytes = Uint8Array.from(data, (char) => char.charCodeAt(0));
         return audio.decodeAudioData(bytes.buffer);
@@ -3446,7 +3471,10 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           playSound(sleighBells, volume);
       }
       soundToggle.addEventListener("click", () => setSound(!soundOn));
-      document.addEventListener("visibilitychange", updateSound);
+      document.addEventListener("visibilitychange", () => {
+        updateSound();
+        freezeScene();
+      });
       // Browsers block sound until a gesture, so the first click starts the music.
       document.addEventListener("click", () => {
         if (!soundChosen) setSound(true);
@@ -3664,11 +3692,11 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         }, 700);
       });
       function flySleigh() {
-        const lanes = prank.open ? [] : sleighLanes();
+        const lanes = prank.open || document.hidden ? [] : sleighLanes();
         const fresh = lanes.filter(({ name }) => name !== lastLane);
         const choices = fresh.length ? fresh : lanes;
         if (!choices.length) {
-          // A prank is open, or every lane is scrolled out of view.
+          // A prank is open, the tab is hidden, or every lane is out of view.
           setTimeout(flySleigh, 2000);
           return;
         }
