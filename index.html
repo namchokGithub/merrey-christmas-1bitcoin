@@ -521,6 +521,7 @@
             stroke="#ffd970"
             stroke-width="2"
             stroke-linejoin="round" />
+          <circle class="star-hit" cx="110" cy="19" r="24" fill="transparent" />
         </svg>
         <div class="tree-gifts" aria-hidden="true">
           <div class="gift-box gift-red"><span></span></div>
@@ -543,7 +544,8 @@
             url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 32 32'%3E%3Cg transform='rotate(-30 16 16)' fill='none' stroke-linecap='round'%3E%3Cpath d='M20 28V10.5a5.5 5.5 0 0 0-11 0V13' stroke='%235c0f1a' stroke-width='7.5'/%3E%3Cpath d='M20 28V10.5a5.5 5.5 0 0 0-11 0V13' stroke='%23fff' stroke-width='5.5'/%3E%3Cpath d='M20 28V10.5a5.5 5.5 0 0 0-11 0V13' stroke='%23d3202f' stroke-width='5.5' stroke-linecap='butt' stroke-dasharray='3.2 3.4'/%3E%3C/g%3E%3C/svg%3E") 7 4,
             auto;
         }
-        body:not(.frozen) :is(button, .tree-gifts) {
+        body:not(.frozen)
+          :is(button, .tree-gifts, .star-hit, .sleigh-flight) {
           cursor:
             url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 32 32'%3E%3Cg transform='rotate(-30 16 16)' fill='none' stroke-linecap='round'%3E%3Cpath d='M20 28V10.5a5.5 5.5 0 0 0-11 0V13' stroke='%235c0f1a' stroke-width='7.5'/%3E%3Cpath d='M20 28V10.5a5.5 5.5 0 0 0-11 0V13' stroke='%23fff' stroke-width='5.5'/%3E%3Cpath d='M20 28V10.5a5.5 5.5 0 0 0-11 0V13' stroke='%23d3202f' stroke-width='5.5' stroke-linecap='butt' stroke-dasharray='3.2 3.4'/%3E%3C/g%3E%3Cpath d='M25 3l1.6 4.4L31 9l-4.4 1.6L25 15l-1.6-4.4L19 9l4.4-1.6Z' fill='%23ffd970' stroke='%237a5410' stroke-width='.8'/%3E%3C/svg%3E") 7 4,
             pointer;
@@ -793,6 +795,65 @@
       .tree.lit .halo {
         opacity: 1;
         transform: scale(1.8);
+      }
+      /* Clicking the star brightens the whole tree until it is clicked again. */
+      .star-hit {
+        cursor: pointer;
+      }
+      /* These rows span the full width and would block clicks on the sleigh. */
+      .eyebrow,
+      h1,
+      .intro,
+      .tree {
+        pointer-events: none;
+      }
+      .star-hit,
+      .tree-gifts {
+        pointer-events: auto;
+      }
+      .tree::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: -30px 0;
+        width: min(400px, 100%);
+        margin: 0 auto;
+        background: radial-gradient(closest-side, #ffd97066, transparent);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.8s ease-out;
+      }
+      .tree.bright::before {
+        opacity: 1;
+      }
+      .tree-art {
+        transition: filter 0.8s ease-out;
+      }
+      .tree.bright .tree-art {
+        filter: brightness(1.2);
+      }
+      .tree.bright .bulb {
+        animation: none;
+      }
+      .tree.bright .halo {
+        opacity: 1;
+        transform: scale(2.6);
+      }
+      /* The lights come on one by one, from the star down. */
+      @media (prefers-reduced-motion: no-preference) {
+        .tree.bright .halo {
+          transition-delay: calc(var(--order) * 70ms);
+        }
+      }
+      .santa-laugh {
+        position: fixed;
+        z-index: 20;
+        pointer-events: none;
+        color: #ffe6a2;
+        font-size: 22px;
+        font-weight: 700;
+        white-space: nowrap;
+        text-shadow: 0 1px 6px #081a27;
       }
       @keyframes twinkle {
         50% {
@@ -1666,6 +1727,8 @@
         left: -400px;
         width: 270px;
         height: 115px;
+        cursor: pointer;
+        pointer-events: auto;
       }
       .sleigh-flight svg {
         overflow: visible;
@@ -2908,6 +2971,20 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         ],
       };
       const EASTER_EGG_AFTER = 10;
+      // Unlocked by clicking Santa this many times.
+      const SECRET_SANTA_CLICKS = 5;
+      const SECRET_SANTA = {
+        style: "critical",
+        egg: true,
+        th: [
+          "ตรวจพบการจิ้มซานต้า 5 ครั้ง\nชื่อของคุณถูกย้ายไปอยู่ในบัญชีเด็กดื้อแล้ว",
+          "ล้อเล่น! คุณเจอ Secret Santa แล้ว\nภารกิจลับ: ส่งความสุขต่อให้เพื่อนอีก 1 คน",
+        ],
+        en: [
+          "Santa has been poked 5 times\nYour name was moved to the naughty list",
+          "Just kidding! You found the Secret Santa\nSecret mission: pass the joy on to one more friend",
+        ],
+      };
       const FINAL_MESSAGE = [
         "ล้อเล่นหมดเลยนะ ไม่มีอะไรหายไปทั้งนั้น\nขอให้ปีนี้มีความสุขมาก ๆ มีเรื่องดี ๆ เข้ามาเยอะ ๆ\nและขอให้เงินในบัญชีเพิ่มขึ้นจริง ๆ สักที",
         "It was all a joke, nothing is missing.\nWishing you lots of happiness and plenty of good things this year,\nand may your bank balance really go up for once.",
@@ -2963,8 +3040,10 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           prankDecks[name] = [...list].sort(() => Math.random() - 0.5);
         return prankDecks[name].pop();
       }
-      function choosePrank() {
-        if (moreCount >= EASTER_EGG_AFTER) {
+      function choosePrank(special) {
+        if (special) {
+          prankChoice = { ...special };
+        } else if (moreCount >= EASTER_EGG_AFTER) {
           moreCount = 0;
           prankChoice = { ...EASTER_EGG };
         } else {
@@ -3017,6 +3096,23 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         resize: true,
         disableForReducedMotion: true,
       });
+      function openPrank(special) {
+        clearTimeout(prankTimer);
+        moreCount = 0;
+        choosePrank(special);
+        renderPrank();
+        prank.showModal();
+        prankAction.focus();
+        freezeScene();
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          container.classList.add("alert-shake");
+          container.addEventListener(
+            "animationend",
+            () => container.classList.remove("alert-shake"),
+            { once: true },
+          );
+        }
+      }
       function toggleWish() {
         const opening = message.hidden;
         message.hidden = !opening;
@@ -3031,22 +3127,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
               prankTimer = setTimeout(showPrank, PRANK_DELAY);
               return;
             }
-            moreCount = 0;
-            choosePrank();
-            renderPrank();
-            prank.showModal();
-            prankAction.focus();
-            freezeScene();
-            if (
-              !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-            ) {
-              container.classList.add("alert-shake");
-              container.addEventListener(
-                "animationend",
-                () => container.classList.remove("alert-shake"),
-                { once: true },
-              );
-            }
+            openPrank();
           };
           prankTimer = setTimeout(showPrank, PRANK_DELAY);
         }
@@ -3073,6 +3154,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           close: "✦ Close your Christmas wish",
           switchLabel: "เปลี่ยนเป็นภาษาไทย",
           soundLabel: "Sound",
+          laugh: "Ho",
           share: {
             title: "Send this card to a friend",
             name: "Friend's name (optional)",
@@ -3098,6 +3180,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           close: "✦ ปิดคำอวยพรคริสต์มาส",
           switchLabel: "Switch to English",
           soundLabel: "เสียง",
+          laugh: "โฮ่",
           share: {
             title: "ส่งการ์ดนี้ให้เพื่อน",
             name: "ชื่อเพื่อน (ไม่ใส่ก็ได้)",
@@ -3524,6 +3607,51 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           },
         ].filter(({ y }) => y + top > 0 && y + top < window.innerHeight);
       }
+      // Pointer-only extras, like the gifts: nothing here is needed to use the card.
+      tree
+        .querySelectorAll(".bulb")
+        .forEach((bulb, order) => bulb.style.setProperty("--order", order));
+      tree
+        .querySelector(".star-hit")
+        .addEventListener("click", () => tree.classList.toggle("bright"));
+      let santaClicks = 0;
+      sleigh.addEventListener("click", (event) => {
+        if (santaClicks >= SECRET_SANTA_CLICKS) return;
+        santaClicks++;
+        ringSleighBells(0.3);
+        document.querySelector(".santa-laugh")?.remove();
+        const laugh = document.createElement("span");
+        laugh.className = "santa-laugh";
+        laugh.setAttribute("aria-hidden", "true");
+        laugh.textContent =
+          Array(santaClicks).fill(translations[language].laugh).join(" ") + "!";
+        document.body.appendChild(laugh);
+        // Keep the longest laugh inside the screen.
+        const half = laugh.offsetWidth / 2 + 8;
+        const x = Math.max(
+          half,
+          Math.min(document.body.clientWidth - half, event.clientX),
+        );
+        laugh.style.left = x + "px";
+        laugh.style.top = Math.max(60, event.clientY - 24) + "px";
+        const rise = calmMotion.matches ? 0 : 36;
+        laugh.animate(
+          [
+            { opacity: 1, transform: "translate(-50%, -50%)" },
+            {
+              opacity: 0,
+              transform: `translate(-50%, calc(-50% - ${rise}px))`,
+            },
+          ],
+          { duration: 1100, easing: "ease-in" },
+        ).onfinish = () => laugh.remove();
+        if (santaClicks < SECRET_SANTA_CLICKS) return;
+        // Let the last laugh land before the alert covers it.
+        setTimeout(() => {
+          santaClicks = 0;
+          if (!document.querySelector("dialog[open]")) openPrank(SECRET_SANTA);
+        }, 700);
+      });
       function flySleigh() {
         const lanes = prank.open ? [] : sleighLanes();
         const fresh = lanes.filter(({ name }) => name !== lastLane);
