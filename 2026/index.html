@@ -24,19 +24,10 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        height: 100vh;
-        background-color: #39443a;
-        font-family: Arial, sans-serif;
       }
 
       .container {
         text-align: center;
-      }
-
-      h1 {
-        color: #f25a4e;
-        font-size: 3rem;
-        margin-bottom: 40px;
       }
 
       .tree {
@@ -55,17 +46,17 @@
       }
 
       .triangle.green1 {
-        border-bottom: 100px solid #3b8b33;
+        border-bottom: 100px solid #17513e;
         z-index: 1;
       }
 
       .triangle.green2 {
-        border-bottom: 100px solid #6bae63;
+        border-bottom: 100px solid #286b51;
         z-index: 1;
       }
 
       .triangle.green3 {
-        border-bottom: 100px solid #8ecf89;
+        border-bottom: 100px solid #3d8061;
         z-index: 1;
       }
 
@@ -81,11 +72,6 @@
         top: -20px;
         width: 20px;
         height: 20px;
-        background-color: #ffd700;
-        border-radius: 50%;
-        box-shadow:
-          0 0 10px #ffd700,
-          0 0 20px #ffd700;
       }
     </style>
   </head>
@@ -107,7 +93,6 @@
     <style>
       body {
         min-height: 100svh;
-        height: auto;
         overflow-x: hidden;
         background: radial-gradient(
           ellipse at 50% 75%,
@@ -241,18 +226,8 @@
         background: #e8bb67;
         --ribbon: #b94350;
       }
-      .triangle.green1 {
-        border-bottom-color: #17513e;
-      }
-      .triangle.green2 {
-        border-bottom-color: #286b51;
-      }
-      .triangle.green3 {
-        border-bottom-color: #3d8061;
-      }
       .star {
         background: #ffd970;
-        border-radius: 0;
         clip-path: polygon(
           50% 0%,
           61% 35%,
@@ -547,106 +522,6 @@
         pointer-events: none;
         animation: fly-across 24s linear infinite;
       }
-      .sleigh {
-        position: absolute;
-        left: 15px;
-        top: 53px;
-        width: 85px;
-        height: 30px;
-        background: #b92e38;
-        border-radius: 8px 8px 35px 30px;
-        border-bottom: 4px solid #79202c;
-      }
-      .sleigh::after {
-        content: "";
-        position: absolute;
-        left: -7px;
-        top: 31px;
-        width: 100px;
-        height: 9px;
-        border-bottom: 4px solid #edc77d;
-        border-radius: 50%;
-      }
-      .santa {
-        position: absolute;
-        left: 38px;
-        top: 29px;
-        width: 35px;
-        height: 30px;
-        background: #c9383d;
-        border-radius: 45% 45% 15% 15%;
-      }
-      .santa::before {
-        content: "";
-        position: absolute;
-        left: 7px;
-        top: -20px;
-        width: 22px;
-        height: 23px;
-        background: #f3d2b5;
-        border-radius: 50%;
-        border-bottom: 7px solid white;
-      }
-      .santa::after {
-        content: "";
-        position: absolute;
-        left: 6px;
-        top: -27px;
-        width: 24px;
-        height: 12px;
-        background: #d53a40;
-        border-radius: 80% 80% 0 0;
-        border-bottom: 3px solid white;
-      }
-      .reindeer {
-        position: absolute;
-        left: 163px;
-        top: 46px;
-        width: 55px;
-        height: 25px;
-        background: #9a613c;
-        border-radius: 50%;
-      }
-      .reindeer::before {
-        content: "";
-        position: absolute;
-        right: -12px;
-        top: -13px;
-        width: 23px;
-        height: 20px;
-        background: #a76c44;
-        border-radius: 45%;
-        box-shadow: 9px 3px 0 -6px #e75650;
-      }
-      .reindeer::after {
-        content: "";
-        position: absolute;
-        right: -1px;
-        top: -25px;
-        width: 15px;
-        height: 16px;
-        border-left: 3px solid #60402d;
-        border-right: 3px solid #60402d;
-        transform: rotate(-12deg);
-      }
-      .legs {
-        position: absolute;
-        top: 18px;
-        left: 10px;
-        width: 34px;
-        height: 20px;
-        border-left: 4px solid #795037;
-        border-right: 4px solid #795037;
-        transform: skew(-25deg);
-      }
-      .reins {
-        position: absolute;
-        left: 92px;
-        top: 60px;
-        width: 75px;
-        border-top: 2px solid #e0c5a3;
-        transform: rotate(-5deg);
-      }
       @keyframes fly-across {
         from {
           transform: translateX(0);
@@ -777,15 +652,15 @@
       const heading = container.querySelector("h1");
       heading.insertAdjacentHTML(
         "beforebegin",
-        '<p class="eyebrow">A little Christmas wish for you</p>',
+        '<p class="eyebrow"></p>',
       );
       heading.insertAdjacentHTML(
         "afterend",
-        '<p class="intro">A little sparkle, a little magic, and a wish from me to you.</p>',
+        '<p class="intro"></p>',
       );
       container.insertAdjacentHTML(
         "beforeend",
-        '<button type="button" aria-expanded="false" aria-controls="message">✦ Open your Christmas wish</button><div id="message" class="message" hidden><p>May your Christmas be filled with warmth, laughter, and all the little things that make you happy. Thank you for being a wonderful friend.</p><span class="signature">With love, just for you ♥</span></div><p class="footer">Made with love &amp; a little Christmas magic</p>',
+        '<button type="button" aria-expanded="false" aria-controls="message"></button><div id="message" class="message" hidden><p></p><span class="signature"></span></div><p class="footer"></p>',
       );
       const button = container.querySelector("button");
       const prank = document.querySelector(".prank-modal");
@@ -818,9 +693,6 @@
           }, 2000);
         }
         button.setAttribute("aria-expanded", String(opening));
-        button.textContent = opening
-          ? "✦ Close your Christmas wish"
-          : "✦ Open your Christmas wish";
       });
       const translations = {
         en: {
@@ -898,12 +770,25 @@
             ? "เกิดอะไรขึ้น?"
             : "What happened?";
       }
+      function revealPrank() {
+        prankRevealed = true;
+        renderPrank();
+      }
       prankAction.addEventListener("click", () => {
         if (prankRevealed) prank.close();
-        else {
-          prankRevealed = true;
-          renderPrank();
-        }
+        else revealPrank();
+      });
+      // Esc or the back gesture must show the punchline before closing.
+      prank.addEventListener("cancel", (event) => {
+        if (prankRevealed) return;
+        event.preventDefault();
+        revealPrank();
+      });
+      // Animations stop in a closed dialog, so animationend never cleans these up.
+      prank.addEventListener("close", () => {
+        prank
+          .querySelectorAll(".click-spark, .shooting-star")
+          .forEach((effect) => effect.remove());
       });
       prankMore.addEventListener("click", () => {
         choosePrank(prankChoice.kind);
@@ -942,6 +827,15 @@
       document.addEventListener("click", (event) => {
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
           return;
+        // An open modal covers the page, so effects must live inside it.
+        const effectLayer = prank.open ? prank : document.body;
+        let { clientX: x, clientY: y } = event;
+        if (event.detail === 0) {
+          // Keyboard clicks have no pointer position.
+          const rect = document.activeElement.getBoundingClientRect();
+          x = rect.left + rect.width / 2;
+          y = rect.top + rect.height / 2;
+        }
         const starCount = 1 + Math.floor(Math.random() * 3);
         for (let i = 0; i < starCount; i++) {
           const shootingStar = document.createElement("span");
@@ -954,22 +848,22 @@
             () => shootingStar.remove(),
             { once: true },
           );
-          document.body.appendChild(shootingStar);
+          effectLayer.appendChild(shootingStar);
         }
         for (let i = 0; i < 6; i++) {
           const spark = document.createElement("span");
           spark.className = "click-spark";
           spark.setAttribute("aria-hidden", "true");
           spark.textContent = "✦";
-          spark.style.left = event.clientX + "px";
-          spark.style.top = event.clientY + "px";
+          spark.style.left = x + "px";
+          spark.style.top = y + "px";
           spark.style.fontSize = 8 + Math.random() * 10 + "px";
           spark.style.setProperty("--x", Math.random() * 100 - 50 + "px");
           spark.style.setProperty("--y", 30 + Math.random() * 75 + "px");
           spark.addEventListener("animationend", () => spark.remove(), {
             once: true,
           });
-          document.body.appendChild(spark);
+          effectLayer.appendChild(spark);
         }
       });
       if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {

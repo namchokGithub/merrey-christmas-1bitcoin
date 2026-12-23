@@ -27,12 +27,12 @@ To run the card, open `index.html` in a browser.
 
 ```text
 merrey-christmas-1bitcoin/
-  index.html                             # Current card: markup, styles, translations, and scripts
-  merrey_christmas-1bitcoin-2026.html    # Separate 2026 copy; not updated along with index.html
-  README.md                              # Usage, customization, and publishing guide (Thai)
-  AGENTS.md                              # Instructions for AI coding agents
-  change.txt                             # Created and updated dates
-  LICENSE                                # MIT License
+  index.html          # Current card: markup, styles, translations, and scripts
+  <year>/index.html   # Archived card for that year, e.g. 2026/index.html
+  README.md           # Usage, customization, and publishing guide (Thai)
+  AGENTS.md           # Instructions for AI coding agents
+  change.txt          # Created and updated dates
+  LICENSE             # MIT License
 ```
 
 ## Architecture Rules
@@ -51,6 +51,8 @@ merrey-christmas-1bitcoin/
 ### Project-Specific Rules
 
 - Keep the card self-contained in `index.html` so it can be shared as one file and opened without a server.
+- Make changes in the root `index.html`. When a year's card is final, copy it to `<year>/index.html`.
+- Do not edit archived years except to fix bugs that affect recipients.
 - Provide all user-facing text in both Thai and English. Card text lives in `translations`; prank text lives in `renderPrank()`.
 - When adding or removing a prank, update both description lists in `renderPrank()` and the counts in `choosePrank()`.
 - Always show the punchline before a prank alert can be dismissed, including with Esc.
