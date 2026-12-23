@@ -558,7 +558,8 @@
       }
       /* Browsers reset selection on dialogs, so the prank needs it too. */
       body,
-      .prank-modal {
+      .prank-modal,
+      .share-modal {
         -webkit-user-select: none;
         user-select: none;
         -webkit-touch-callout: none;
@@ -947,13 +948,13 @@
         background: #102d2d;
         color: #ffedc7;
       }
-      .controls .sound-toggle {
+      .controls :is(.sound-toggle, .share-toggle) {
         display: grid;
         place-items: center;
         width: 44px;
         padding: 0;
       }
-      .sound-toggle svg {
+      .controls svg {
         width: 20px;
         height: 20px;
         fill: none;
@@ -1491,6 +1492,9 @@
       .prank-final .prank-actions {
         justify-content: center;
       }
+      .prank-final .prank-more {
+        border-radius: 99px;
+      }
       .prank-final .prank-action {
         border-radius: 99px;
       }
@@ -1503,6 +1507,104 @@
       .eyebrow,
       .recipient {
         overflow-wrap: anywhere;
+      }
+      .share-modal {
+        width: min(400px, calc(100vw - 32px));
+        box-sizing: border-box;
+        padding: 0;
+        overflow: hidden;
+        border: 0;
+        border-radius: 12px;
+        background: #fff6e3;
+        color: #2c3f36;
+        font-family: "Google Sans", Tahoma, Arial, sans-serif;
+        box-shadow: 0 20px 70px #000a;
+      }
+      .share-modal::backdrop {
+        background: #080808b0;
+      }
+      .share-form {
+        position: relative;
+        box-sizing: border-box;
+        max-height: calc(100dvh - 32px);
+        padding: 22px;
+        overflow-y: auto;
+      }
+      .share-modal h2 {
+        margin: 0 44px 16px 0;
+        color: #a3293a;
+        font-size: 22px;
+      }
+      .share-modal label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 15px;
+      }
+      /* 16px stops iOS from zooming in when the field gets focus. */
+      .share-modal input {
+        box-sizing: border-box;
+        width: 100%;
+        min-height: 46px;
+        padding: 8px 12px;
+        border: 1px solid #8a7a58;
+        border-radius: 8px;
+        background: #fff;
+        color: inherit;
+        font: inherit;
+        font-size: 16px;
+        -webkit-user-select: text;
+        user-select: text;
+      }
+      .share-modal .share-link {
+        margin: 12px 0 0;
+        color: #5a6b62;
+        font-size: 13px;
+        overflow-wrap: anywhere;
+        -webkit-user-select: all;
+        user-select: all;
+      }
+      .share-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 18px;
+      }
+      .share-modal button {
+        flex: 1 1 130px;
+        border-color: #a3293a;
+        background: transparent;
+        color: #a3293a;
+        font-family: inherit;
+        font-size: 15px;
+        letter-spacing: 0;
+      }
+      .share-modal .share-send,
+      .share-modal .share-copy:has(+ [hidden]) {
+        background: #a3293a;
+        color: #fff;
+      }
+      .share-modal .share-actions button:hover {
+        filter: brightness(0.9);
+      }
+      .share-modal .share-close {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        width: 44px;
+        padding: 0;
+        border: 0;
+        font-size: 24px;
+        font-weight: 400;
+      }
+      .share-modal :is(button, input):focus-visible {
+        outline: 3px solid #1a73e8;
+        outline-offset: 2px;
+      }
+      .share-status {
+        min-height: 1.5em;
+        margin: 12px 0 0;
+        font-size: 14px;
+        text-align: center;
       }
       .signature {
         color: #a3293a;
@@ -1722,6 +1824,25 @@
         </div>
       </div>
       <canvas class="confetti" aria-hidden="true"></canvas>
+    </dialog>
+    <dialog class="share-modal" aria-labelledby="share-title">
+      <form class="share-form">
+        <button type="button" class="share-close"><span aria-hidden="true">×</span></button>
+        <h2 id="share-title"></h2>
+        <label for="share-name"></label>
+        <input
+          id="share-name"
+          type="text"
+          maxlength="40"
+          autocomplete="off"
+          enterkeyhint="done" />
+        <p class="share-link"></p>
+        <div class="share-actions">
+          <button type="submit" class="share-copy"></button>
+          <button type="button" class="share-send" hidden></button>
+        </div>
+        <p class="share-status" role="status"></p>
+      </form>
     </dialog>
     <script>
       /*! canvas-confetti 1.9.4 (https://github.com/catdad/canvas-confetti)
@@ -2423,6 +2544,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
       const prank = document.querySelector(".prank-modal");
       const prankAction = prank.querySelector(".prank-action");
       const prankMore = prank.querySelector(".prank-more");
+      const shareDialog = document.querySelector(".share-modal");
       // Text pairs are [Thai, English]. Each style only changes the look and labels.
       const same = (text) => [text, text];
       const PRANK_STYLES = {
@@ -2812,6 +2934,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           ["โอเค ยอมแล้ว", "Okay, I give up"],
         ],
         final: ["สุขสันต์วันคริสต์มาส", "Merry Christmas"],
+        share: ["ส่งต่อให้เพื่อน", "Send to a friend"],
         close: ["ปิด", "Close"],
       };
       const prankParts = Object.fromEntries(
@@ -2901,8 +3024,13 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         gifts.parentElement.classList.toggle("lit", opening);
         clearTimeout(prankTimer);
         if (opening) {
-          prankTimer = setTimeout(() => {
+          const showPrank = () => {
             if (message.hidden || prank.open) return;
+            if (shareDialog.open) {
+              // Never interrupt someone who is typing a name.
+              prankTimer = setTimeout(showPrank, PRANK_DELAY);
+              return;
+            }
             moreCount = 0;
             choosePrank();
             renderPrank();
@@ -2919,7 +3047,8 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
                 { once: true },
               );
             }
-          }, PRANK_DELAY);
+          };
+          prankTimer = setTimeout(showPrank, PRANK_DELAY);
         }
         button.setAttribute("aria-expanded", String(opening));
         renderLanguage();
@@ -2944,6 +3073,17 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           close: "✦ Close your Christmas wish",
           switchLabel: "เปลี่ยนเป็นภาษาไทย",
           soundLabel: "Sound",
+          share: {
+            title: "Send this card to a friend",
+            name: "Friend's name (optional)",
+            copy: "Copy link",
+            send: "Share",
+            close: "Close",
+            copied: "Link copied. Paste it in any chat.",
+            failed: "Could not copy. Press and hold the link to copy it.",
+            message: "A little Christmas wish for you 🎄",
+            messageFor: (name) => `A little Christmas wish for ${name} 🎄`,
+          },
         },
         th: {
           title: "สุขสันต์วันคริสต์มาส!",
@@ -2958,17 +3098,28 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           close: "✦ ปิดคำอวยพรคริสต์มาส",
           switchLabel: "Switch to English",
           soundLabel: "เสียง",
+          share: {
+            title: "ส่งการ์ดนี้ให้เพื่อน",
+            name: "ชื่อเพื่อน (ไม่ใส่ก็ได้)",
+            copy: "คัดลอกลิงก์",
+            send: "แชร์",
+            close: "ปิด",
+            copied: "คัดลอกแล้ว วางในแชตได้เลย",
+            failed: "คัดลอกไม่ได้ กดค้างที่ลิงก์เพื่อคัดลอกเอง",
+            message: "มีคำอวยพรคริสต์มาสรอคุณอยู่ 🎄",
+            messageFor: (name) => `มีคำอวยพรคริสต์มาสรอ ${name} อยู่ 🎄`,
+          },
         },
       };
       let language = "th";
       // ?to=Mint personalizes the card. Untrusted: only ever set it as textContent.
-      const recipient = Array.from(
-        (new URLSearchParams(location.search).get("to") ?? "")
-          .replace(/[\p{Cc}\p{Bidi_Control}\s]+/gu, " ")
-          .trim(),
-      )
-        .slice(0, 40)
-        .join("");
+      const cleanName = (name) =>
+        Array.from(name.replace(/[\p{Cc}\p{Bidi_Control}\s]+/gu, " ").trim())
+          .slice(0, 40)
+          .join("");
+      const recipient = cleanName(
+        new URLSearchParams(location.search).get("to") ?? "",
+      );
       function renderPrank() {
         if (!prankChoice) return;
         const say = (pair) => (pair ? pair[language === "th" ? 0 : 1] : "");
@@ -2991,8 +3142,10 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         prankParts.note.textContent = revealed ? "" : say(style.note);
         prankParts.reveal.textContent = revealed ? punchline : "";
         // The easter egg ends the run, so it leads straight to the final message.
-        prankMore.hidden = !revealed || Boolean(prankChoice.egg);
-        prankMore.textContent = say(prankChoice.buttons.more);
+        prankMore.hidden = !final && (!revealed || Boolean(prankChoice.egg));
+        prankMore.textContent = say(
+          final ? PRANK_BUTTONS.share : prankChoice.buttons.more,
+        );
         prankAction.textContent = say(
           final
             ? PRANK_BUTTONS.final
@@ -3047,6 +3200,11 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           .forEach((spark) => spark.remove());
       });
       prankMore.addEventListener("click", () => {
+        if (prankStage === "final") {
+          prank.close();
+          openShare();
+          return;
+        }
         moreCount++;
         choosePrank();
         renderPrank();
@@ -3069,7 +3227,85 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5Z" /><path class="sound-on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" /><path class="sound-off" d="M16 9.5l5 5M21 9.5l-5 5" /></svg>';
       const controls = document.createElement("div");
       controls.className = "controls";
-      controls.append(soundToggle, languageToggle);
+      const shareToggle = document.createElement("button");
+      shareToggle.type = "button";
+      shareToggle.className = "share-toggle";
+      shareToggle.innerHTML =
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7.5 7.5L12 3l4.5 4.5M5 12v8h14v-8" /></svg>';
+      controls.append(shareToggle, soundToggle, languageToggle);
+      const shareName = document.getElementById("share-name");
+      const shareLink = shareDialog.querySelector(".share-link");
+      const shareCopy = shareDialog.querySelector(".share-copy");
+      const shareSend = shareDialog.querySelector(".share-send");
+      const shareStatus = shareDialog.querySelector(".share-status");
+      const PUBLIC_URL =
+        "https://namchokgithub.github.io/merrey-christmas-1bitcoin/";
+      function shareUrl() {
+        // A card opened from disk or a local server has no link others can use.
+        const online =
+          location.protocol === "https:" && location.hostname !== "localhost";
+        const url = new URL(
+          online ? location.origin + location.pathname : PUBLIC_URL,
+        );
+        const name = cleanName(shareName.value);
+        if (name) url.searchParams.set("to", name);
+        return url.href;
+      }
+      function renderShare() {
+        const text = translations[language].share;
+        shareToggle.setAttribute("aria-label", text.title);
+        document.getElementById("share-title").textContent = text.title;
+        shareDialog.querySelector("label").textContent = text.name;
+        shareDialog
+          .querySelector(".share-close")
+          .setAttribute("aria-label", text.close);
+        shareCopy.textContent = text.copy;
+        shareSend.textContent = text.send;
+        shareSend.hidden = !navigator.share;
+        shareLink.textContent = shareUrl();
+        shareStatus.textContent = "";
+      }
+      function openShare() {
+        shareName.value = "";
+        renderShare();
+        shareDialog.showModal();
+      }
+      shareToggle.addEventListener("click", openShare);
+      shareName.addEventListener("input", renderShare);
+      shareDialog
+        .querySelector(".share-close")
+        .addEventListener("click", () => shareDialog.close());
+      shareDialog.addEventListener("close", () => {
+        shareDialog
+          .querySelectorAll(".click-spark")
+          .forEach((spark) => spark.remove());
+      });
+      shareDialog
+        .querySelector("form")
+        .addEventListener("submit", async (event) => {
+          event.preventDefault();
+          const text = translations[language].share;
+          try {
+            await navigator.clipboard.writeText(shareUrl());
+            shareStatus.textContent = text.copied;
+          } catch {
+            shareStatus.textContent = text.failed;
+          }
+        });
+      shareSend.addEventListener("click", async () => {
+        const text = translations[language].share;
+        const name = cleanName(shareName.value);
+        try {
+          await navigator.share({
+            text: name ? text.messageFor(name) : text.message,
+            url: shareUrl(),
+          });
+        } catch (error) {
+          // Closing the share menu is not a failure.
+          if (error.name !== "AbortError")
+            shareDialog.querySelector("form").requestSubmit();
+        }
+      });
       document.body.appendChild(controls);
       const BGM_VOLUME = 0.25;
       let soundOn = false;
@@ -3145,6 +3381,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         languageToggle.textContent = language === "en" ? "ไทย / EN" : "TH / EN";
         languageToggle.setAttribute("aria-label", text.switchLabel);
         soundToggle.setAttribute("aria-label", text.soundLabel);
+        renderShare();
       }
       languageToggle.addEventListener("click", () => {
         language = language === "en" ? "th" : "en";
@@ -3155,7 +3392,8 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
           return;
         // An open modal covers the page, so sparks must live inside it.
-        const effectLayer = prank.open ? prank : document.body;
+        const effectLayer =
+          document.querySelector("dialog[open]") ?? document.body;
         let { clientX: x, clientY: y } = event;
         if (event.detail === 0) {
           // Keyboard clicks have no pointer position.
@@ -3205,7 +3443,9 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         sparkle.style.top = y + between(0, 12) + "px";
         sparkle.style.fontSize = between(6, 12) + "px";
         sparkle.style.color = pick(["#ffd970", "#fff6e3", "#ff9aa5"]);
-        (prank.open ? prank : document.body).appendChild(sparkle);
+        (document.querySelector("dialog[open]") ?? document.body).appendChild(
+          sparkle,
+        );
         sparkle.animate(
           [
             { opacity: 0.9, transform: "translate(-50%, -50%) scale(1)" },
