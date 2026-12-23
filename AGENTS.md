@@ -54,9 +54,9 @@ merrey-christmas-1bitcoin/
 - Keep the card self-contained in `index.html` so it can be shared as one file and opened without a server.
 - Make changes in the root `index.html`. When a year's card is final, copy it to `<year>/index.html`.
 - Do not edit archived years except to fix bugs that affect recipients.
-- Provide all user-facing text in both Thai and English. Card text lives in `translations`; prank text lives in `renderPrank()`.
-- When adding or removing a prank, update both description lists in `renderPrank()` and the counts in `choosePrank()`.
-- Always show the punchline before a prank alert can be dismissed, including with Esc.
+- Provide all user-facing text in both Thai and English. Card text lives in `translations`; prank text lives in `PRANKS`, `PRANK_STYLES`, `PRANK_BUTTONS`, `EASTER_EGG`, and `FINAL_MESSAGE`.
+- Add pranks to `PRANKS` under the style that should show them; each needs an alert and a punchline in `th` and `en`.
+- Always show the punchline before a prank alert can be dismissed, including with Esc and the × button.
 - Respect `prefers-reduced-motion` for every animation.
 
 ## Working Conventions
