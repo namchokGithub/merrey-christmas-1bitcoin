@@ -3423,7 +3423,6 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
       document.body.appendChild(controls);
       const BGM_VOLUME = 0.25;
       let soundOn = false;
-      let soundChosen = false;
       let audio;
       let sleighBells;
       // Web Audio keeps timed sounds and volume working on iOS, unlike <audio>.
@@ -3447,7 +3446,6 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         source.start();
       }
       function setSound(on) {
-        soundChosen = true;
         soundOn = on;
         soundToggle.setAttribute("aria-pressed", String(on));
         if (on && !audio) {
@@ -3470,15 +3468,23 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         if (sleighBells && audio.state === "running")
           playSound(sleighBells, volume);
       }
-      soundToggle.addEventListener("click", () => setSound(!soundOn));
+      const soundBlocked = () => soundOn && audio.state !== "running";
+      soundToggle.addEventListener("click", () => {
+        // While the browser still blocks sound, the button starts it.
+        if (soundBlocked()) updateSound();
+        else setSound(!soundOn);
+      });
       document.addEventListener("visibilitychange", () => {
         updateSound();
         freezeScene();
       });
-      // Browsers block sound until a gesture, so the first click starts the music.
-      document.addEventListener("click", () => {
-        if (!soundChosen) setSound(true);
-      });
+      // Sound is on by default, but most browsers hold it until the first gesture.
+      for (const gesture of ["pointerup", "keydown", "click"])
+        document.addEventListener(gesture, (event) => {
+          if (!soundToggle.contains(event.target) && soundBlocked())
+            updateSound();
+        });
+      setSound(true);
       function renderLanguage() {
         const text = translations[language];
         renderPrank();
